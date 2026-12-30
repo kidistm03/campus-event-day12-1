@@ -4,13 +4,20 @@ import {
   MiddlewareConsumer,
 } from '@nestjs/common';
 
+import { ConfigModule } from '@nestjs/config';
+
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { EventsModule } from './events/events.module';
 import { LoggerMiddleware } from './common/middleware/logger.middleware';
 
 @Module({
-  imports: [EventsModule],
+  imports: [
+    ConfigModule.forRoot({
+      isGlobal: true,
+    }),
+    EventsModule,
+  ],
   controllers: [AppController],
   providers: [AppService],
 })
