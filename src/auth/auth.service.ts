@@ -30,7 +30,7 @@ export class AuthService {
   constructor(
     private readonly jwtService: JwtService,
     private readonly configService: ConfigService,
-  ) {}
+  ) { }
 
   // Register a new user.
   async register(email: string, password: string) {
@@ -98,6 +98,7 @@ export class AuthService {
     const refreshToken = await this.jwtService.signAsync(
       {
         sub: user.id,
+        jti: randomUUID(),
       },
       {
         secret: refreshSecret,
